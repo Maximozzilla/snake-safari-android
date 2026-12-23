@@ -12,7 +12,7 @@ for chasing your best length.
 - **Free and ad-free** — no ads, ever
 - **No popups** during play — progress and score sit in a small corner HUD
 - **No accounts, no timers, no energy** — just play
-- **Fully offline** — the whole game is one self-contained HTML file
+- **Fully offline**
 
 ## How to play
 
@@ -35,32 +35,10 @@ for chasing your best length.
 
 ## Build
 
-No Gradle needed — just JDK 17 and Android SDK build-tools 34 + platform 34:
+Requires JDK 17 and Android SDK build-tools 34 + platform 34:
 
 ```bash
 export JAVA_HOME=/path/to/jdk-17
 export ANDROID_SDK_ROOT=/path/to/android-sdk
 ./build-apk.sh
 ```
-
-This produces `build/SnakeSafari-v1.0.apk`, signed with a local debug keystore
-(git-ignored; set `KEYSTORE` to use an existing one). Debug-signed builds are
-for sideloading/testing, not Play Store release.
-
-- Package: `com.minhas.snakesafari`
-- Label: **NoPop Snake Safari** · version 1.0 (code 1)
-- minSdk 24 · targetSdk 34 · portrait, fullscreen, keep-screen-on
-
-## Project layout
-
-```
-snake-safari-android/
-├── README.md · .gitignore · build-apk.sh
-└── app/src/main/
-    ├── AndroidManifest.xml
-    ├── assets/index.html        # the whole game (offline, no external assets)
-    ├── java/com/minhas/snakesafari/MainActivity.java   # fullscreen WebView wrapper
-    └── res/mipmap-*/ic_launcher.png
-```
-
-APKs are best attached to GitHub Releases rather than committed to the repo.
